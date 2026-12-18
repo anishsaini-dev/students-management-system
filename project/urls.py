@@ -18,15 +18,22 @@ from django.contrib import admin
 from django.urls import path ,include
 from django.conf import settings
 from django.conf.urls.static import static
-from . import views          
+from . import views      
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView    
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
-   path('myapp/', include('myapp.urls')),
+   path('books/', include('books.urls')),
    path('students/', include('students.urls')),
-   path('computer/', include('computer.urls')),
-   
+   path('todo/', include('todo.urls')),
+   path('accounts/', include('accounts.urls')),
+   path("page/",include('page.urls')),
+    path('api/', include('books.urls')),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('tasks/', include('tasks.urls')),
+    path('api/', include('employess.urls')),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

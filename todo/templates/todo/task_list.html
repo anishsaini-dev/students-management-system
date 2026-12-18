@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f6f9; padding: 30px; }
+        .container { max-width: 700px; }
+        .card { border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .done { text-decoration: line-through; color: #999; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 class="mb-4 text-center">📝 My To-Do List</h1>
+
+    <!-- Add Task Form -->
+    <div class="card p-4 mb-4">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                {{ form.title }}
+            </div>
+            <div class="mb-3">
+                {{ form.description }}
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Add Task</button>
+        </form>
+    </div>
+
+    <!-- Task List -->
+    <div class="card p-4">
+        <h5>{{ tasks.count }} Task{{ tasks.count|pluralize }}</h5>
+        <ul class="list-group list-group-flush">
+            {% for task in tasks %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <a href="{% url 'toggle_complete' task.pk %}" class="text-decoration-none">
+                        {% if task.completed %}✅{% else %}⬜{% endif %}
+                    </a>
+                    <span class="{% if task.completed %}done{% endif %} ms-2">
+                        <strong>{{ task.title }}</strong>
+                    </span>
+                    {% if task.description %}
+                        <div class="text-muted small ms-4">{{ task.description }}</div>
+                    {% endif %}
+                </div>
+                <a href="{% url 'delete_task' task.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-center text-muted">No tasks yet. Add one above!</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+</body>
+</html>
